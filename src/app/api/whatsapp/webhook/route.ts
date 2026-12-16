@@ -33,6 +33,17 @@ export async function POST(request: Request) {
               text?: { body?: string };
               timestamp?: string;
             }[];
+            statuses?: {
+              id?: string;
+              status?: string;
+              recipient_id?: string;
+              errors?: {
+                code?: number;
+                title?: string;
+                message?: string;
+                error_data?: { details?: string };
+              }[];
+            }[];
           };
         }[];
       }[];
@@ -43,6 +54,17 @@ export async function POST(request: Request) {
       from: string;
       name: string;
       body: string;
+    }[] = [];
+    const statuses: {
+      id?: string;
+      status?: string;
+      recipient_id?: string;
+      errors?: {
+        code?: number;
+        title?: string;
+        message?: string;
+        error_data?: { details?: string };
+      }[];
     }[] = [];
 
     for (const entry of payload.entry ?? []) {
@@ -59,8 +81,24 @@ export async function POST(request: Request) {
             body: msg.text?.body ?? "",
           });
         }
+        for (const st of val?.statuses ?? []) {
+          statuses.push({
+            id: st.id,
+            status: st.status,
+            recipient_id: st.recipient_id,
+            errors: st.errors,
+          });
+        }
       }
     }
+
+    console.log(
+      JSON.stringify({
+        event: "whatsapp_webhook",
+        inboundCount: parsed.length,
+        statuses,
+      })
+    );
 
     const supaUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supaServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
