@@ -26,6 +26,11 @@ export default defineConfig({
       NEXT_PUBLIC_SUPABASE_ANON_KEY: bindings.text(
         "sb_publishable_P0NGEeDxFyQ4MNCeLQYd_A_RsLHkUoQ"
       ),
+      META_PHONE_NUMBER_ID: bindings.text("1475618265639821"),
+      META_ACCESS_TOKEN: bindings.secret(),
+      META_WEBHOOK_VERIFY_TOKEN: bindings.secret(),
+      OTP_SECRET: bindings.secret(),
+      CRON_SECRET: bindings.secret(),
     },
   }),
 });
