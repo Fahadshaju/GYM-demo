@@ -17,7 +17,6 @@
     "@vinext/cloudflare": "^1.5.1",
     "firebase": "^10.14.1",
     "framer-motion": "^11.15.0",
-    "googleapis": "^191.0.0",
     "html5-qrcode": "^2.3.9",
     "jspdf": "^4.2.1",
     "lucide-react": "^0.475.0",
