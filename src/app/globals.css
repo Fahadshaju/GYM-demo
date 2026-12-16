@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0E1116;
+  --bg-surface: #151921;
+  --bg-elevated: #1C222D;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+  --accent-lime: #C8FF00;
+  --accent-lime-hover: #B6EB00;
+  --accent-ink: #0B0E11;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #F5F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EEF2F6;
+  --border-subtle: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-muted: #64748B;
+  --accent-lime: #84CC16;
+  --accent-lime-hover: #65A30D;
+  --accent-ink: #0B0E11;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+}
+
+.gp-surface {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.gp-btn-lime {
+  background-color: var(--accent-lime);
+  color: var(--accent-ink);
+  font-weight: 700;
+  min-height: 44px;
+  border-radius: 9999px;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gp-btn-lime:hover {
+  background-color: var(--accent-lime-hover);
+}
+
+.gp-btn-ghost {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+  min-height: 44px;
+  border-radius: 9999px;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gp-input {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  min-height: 44px;
+  border-radius: 0.75rem;
+}
+
+.gp-input:focus {
+  outline: none;
+  border-color: var(--accent-lime);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
