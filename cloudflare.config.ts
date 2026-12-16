@@ -27,6 +27,13 @@ export default defineConfig({
         "sb_publishable_P0NGEeDxFyQ4MNCeLQYd_A_RsLHkUoQ"
       ),
       META_PHONE_NUMBER_ID: bindings.text("1475618265639821"),
+      GOOGLE_SHEETS_SPREADSHEET_ID: bindings.text(
+        "16kkiRBKpNWrgmELBibZChLVxu23Ups8R_dZK93hSheM"
+      ),
+      GOOGLE_SERVICE_ACCOUNT_EMAIL: bindings.text(
+        "gym-demo@warm-scout-517908-g2.iam.gserviceaccount.com"
+      ),
+      GOOGLE_PRIVATE_KEY: bindings.secret(),
       META_ACCESS_TOKEN: bindings.secret(),
       META_WEBHOOK_VERIFY_TOKEN: bindings.secret(),
       OTP_SECRET: bindings.secret(),
