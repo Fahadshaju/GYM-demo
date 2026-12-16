@@ -20,6 +20,12 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      NEXT_PUBLIC_SUPABASE_URL: bindings.text(
+        "https://wnbnuscvuvfqkxpmwlgx.supabase.co"
+      ),
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: bindings.text(
+        "sb_publishable_P0NGEeDxFyQ4MNCeLQYd_A_RsLHkUoQ"
+      ),
     },
   }),
 });

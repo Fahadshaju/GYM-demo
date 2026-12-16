@@ -143,6 +143,20 @@ create table if not exists public.whatsapp_broadcasts (
   sent_at timestamptz not null default now()
 );
 
+-- Foreign key indexes for JOIN, CASCADE, and RLS performance
+create index if not exists gyms_owner_user_id_idx on public.gyms (owner_user_id);
+create index if not exists staff_members_gym_id_idx on public.staff_members (gym_id);
+create index if not exists staff_members_user_id_idx on public.staff_members (user_id);
+create index if not exists fee_plans_gym_id_idx on public.fee_plans (gym_id);
+create index if not exists members_auth_user_id_idx on public.members (auth_user_id);
+create index if not exists members_plan_id_idx on public.members (plan_id);
+create index if not exists attendance_logs_member_id_idx on public.attendance_logs (member_id);
+create index if not exists payments_gym_id_idx on public.payments (gym_id);
+create index if not exists payments_member_id_idx on public.payments (member_id);
+create index if not exists whatsapp_messages_gym_id_idx on public.whatsapp_messages (gym_id);
+create index if not exists whatsapp_messages_member_id_idx on public.whatsapp_messages (member_id);
+create index if not exists whatsapp_broadcasts_gym_id_idx on public.whatsapp_broadcasts (gym_id);
+
 -- Enable Row Level Security across all tenant tables
 alter table public.gyms enable row level security;
 alter table public.staff_members enable row level security;
@@ -159,40 +173,62 @@ returns boolean
 language sql
 stable
 security definer
+set search_path = ''
 as $$
   select exists (
     select 1 from public.gyms g
-    where g.id = target_gym_id and g.owner_user_id = auth.uid()
+    where g.id = target_gym_id and g.owner_user_id = (select auth.uid())
   )
   or exists (
     select 1 from public.staff_members s
-    where s.gym_id = target_gym_id and s.user_id = auth.uid() and s.active = true
+    where s.gym_id = target_gym_id and s.user_id = (select auth.uid()) and s.active = true
   );
 $$;
 
+revoke execute on function public.user_belongs_to_gym(uuid) from public, anon;
+grant execute on function public.user_belongs_to_gym(uuid) to authenticated;
+
 create policy "gyms_owner_access" on public.gyms
-  for all using (owner_user_id = auth.uid() or public.user_belongs_to_gym(id));
+  for all to authenticated
+  using (owner_user_id = (select auth.uid()) or (select public.user_belongs_to_gym(id)))
+  with check (owner_user_id = (select auth.uid()) or (select public.user_belongs_to_gym(id)));
 
 create policy "staff_gym_isolation" on public.staff_members
-  for all using (public.user_belongs_to_gym(gym_id));
+  for all to authenticated
+  using ((select public.user_belongs_to_gym(gym_id)))
+  with check ((select public.user_belongs_to_gym(gym_id)));
 
 create policy "plans_gym_isolation" on public.fee_plans
-  for all using (public.user_belongs_to_gym(gym_id));
+  for all to authenticated
+  using ((select public.user_belongs_to_gym(gym_id)))
+  with check ((select public.user_belongs_to_gym(gym_id)));
 
 create policy "members_gym_isolation" on public.members
-  for all using (public.user_belongs_to_gym(gym_id) or auth_user_id = auth.uid());
+  for all to authenticated
+  using ((select public.user_belongs_to_gym(gym_id)) or auth_user_id = (select auth.uid()))
+  with check ((select public.user_belongs_to_gym(gym_id)) or auth_user_id = (select auth.uid()));
 
 create policy "attendance_gym_isolation" on public.attendance_logs
-  for all using (public.user_belongs_to_gym(gym_id));
+  for all to authenticated
+  using ((select public.user_belongs_to_gym(gym_id)))
+  with check ((select public.user_belongs_to_gym(gym_id)));
 
 create policy "payments_gym_isolation" on public.payments
-  for all using (public.user_belongs_to_gym(gym_id));
+  for all to authenticated
+  using ((select public.user_belongs_to_gym(gym_id)))
+  with check ((select public.user_belongs_to_gym(gym_id)));
 
 create policy "templates_gym_isolation" on public.reminder_templates
-  for all using (public.user_belongs_to_gym(gym_id));
+  for all to authenticated
+  using ((select public.user_belongs_to_gym(gym_id)))
+  with check ((select public.user_belongs_to_gym(gym_id)));
 
 create policy "wa_messages_gym_isolation" on public.whatsapp_messages
-  for all using (public.user_belongs_to_gym(gym_id));
+  for all to authenticated
+  using ((select public.user_belongs_to_gym(gym_id)))
+  with check ((select public.user_belongs_to_gym(gym_id)));
 
 create policy "wa_broadcasts_gym_isolation" on public.whatsapp_broadcasts
-  for all using (public.user_belongs_to_gym(gym_id));
+  for all to authenticated
+  using ((select public.user_belongs_to_gym(gym_id)))
+  with check ((select public.user_belongs_to_gym(gym_id)));
